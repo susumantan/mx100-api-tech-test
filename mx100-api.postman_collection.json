@@ -1,0 +1,370 @@
+{
+  "info": {
+    "_postman_id": "10946302-6155-4d3f-9564-f31261a862f2",
+    "name": "Laravel Test Dev",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "14734242"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "name",
+              "value": "{{$randomFullName}}",
+              "type": "text",
+              "uuid": "6e10b987-16ab-48b7-83ac-90978c419587"
+            },
+            {
+              "key": "email",
+              "value": "register1@example.com",
+              "type": "text",
+              "uuid": "99ac6f75-09ae-40e5-81e5-5b5e8cafea71"
+            },
+            {
+              "key": "password",
+              "value": "password",
+              "type": "text",
+              "uuid": "7a6af24a-e2b0-4bde-921d-633d01fa4618"
+            },
+            {
+              "key": "role",
+              "value": "EMPLOYER",
+              "description": "options: EMPLOYER, FREELANCER",
+              "type": "text",
+              "uuid": "583ca611-333d-4368-8f0c-185949647858"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{URL}}/register",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Logout",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{URL}}/logout",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "logout"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Employer] Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Setting token in collection variable\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.expect(jsonData.data.token).to.not.be.null;",
+              "    pm.collectionVariables.set('token', jsonData.data.token);",
+              "    pm.collectionVariables.set('role', jsonData.data.user.role);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "email",
+              "value": "employer2@example.com",
+              "type": "text",
+              "uuid": "48c0d9b8-1dfd-4d98-a4ed-ee347acd23e0"
+            },
+            {
+              "key": "password",
+              "value": "password",
+              "type": "text",
+              "uuid": "efea399c-f0a0-48c1-9a1d-82fd24cf1d82"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{URL}}/login",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Freelancer] Login",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Setting token in collection variable\", function () {",
+              "    const jsonData = pm.response.json();",
+              "    pm.expect(jsonData.success).to.be.true;",
+              "    pm.expect(jsonData.data.token).to.not.be.null;",
+              "    pm.collectionVariables.set('token', jsonData.data.token);",
+              "    pm.collectionVariables.set('role', jsonData.data.user.role);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "email",
+              "value": "freelancer1@example.com",
+              "type": "text",
+              "uuid": "48c0d9b8-1dfd-4d98-a4ed-ee347acd23e0"
+            },
+            {
+              "key": "password",
+              "value": "password",
+              "type": "text",
+              "uuid": "efea399c-f0a0-48c1-9a1d-82fd24cf1d82"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{URL}}/login",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Employer] Create New Work",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "title",
+              "value": "{{$randomWords}}",
+              "type": "text",
+              "uuid": "21f04771-45b9-47ea-9240-62fb2f9cebc1"
+            },
+            {
+              "key": "status",
+              "value": "DRAFT",
+              "description": "DRAFT, PUBLISHED",
+              "type": "text",
+              "uuid": "31c73e43-135e-4bf7-bf08-245a7710af25"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{URL}}/works",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "works"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Freelancer] Apply Work",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "cover_letter",
+              "description": "options: pdf. Max 2mb",
+              "type": "file",
+              "uuid": "7448fee7-3952-45f0-a5bb-e588a214430a",
+              "src": "/Users/agusthas/Downloads/HELLO.pdf"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{URL}}/works/10/apply",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "works",
+            "10",
+            "apply"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Freelancer] List All Published Works",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{URL}}/works",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "works"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "[Employer] See Applications For A Work",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{token}}",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{URL}}/works/4/applications",
+          "host": [
+            "{{URL}}"
+          ],
+          "path": [
+            "works",
+            "4",
+            "applications"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "URL",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "role",
+      "value": ""
+    }
+  ]
+}
