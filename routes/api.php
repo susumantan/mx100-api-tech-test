@@ -21,5 +21,6 @@ Route::middleware('auth:sanctum')->group(function () {
     // Employer routes
     Route::middleware('role:'.User::ROLE_EMPLOYER)->group(function () {
         Route::post('/works', [WorkController::class, 'create']);
+        Route::get('/works/{work_id}/applications', [WorkController::class, 'listApplications']);
     });
 });

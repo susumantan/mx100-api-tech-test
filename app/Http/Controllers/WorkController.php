@@ -60,4 +60,23 @@ class WorkController extends Controller
             'application' => new ApplicationResource($application->load('work', 'freelancer')),
         ], 'Application submitted successfully');
     }
+
+    public function listApplications($work_id)
+    {
+        $work = Work::where('id', $work_id)->first();
+        if (! $work) {
+            return $this->error('Work not found', Response::HTTP_NOT_FOUND);
+        }
+
+        // Prevent employers from viewing applications for works they do not own
+        if ($work->user_id !== request()->user()->id) {
+            return $this->error('You are not authorized to view applications for this work', Response::HTTP_FORBIDDEN);
+        }
+
+        $applications = $work->applications()->with('freelancer')->get();
+
+        return $this->success([
+            'applications' => ApplicationResource::collection($applications),
+        ], 'Applications retrieved successfully');
+    }
 }
