@@ -15,6 +15,7 @@ Route::middleware('auth:sanctum')->group(function () {
     // Freelancer routes
     Route::middleware('role:'.User::ROLE_FREELANCER)->group(function () {
         Route::get('/works', [WorkController::class, 'listPublished']);
+        Route::post('/works/{work_id}/apply', [WorkController::class, 'apply']);
     });
 
     // Employer routes
