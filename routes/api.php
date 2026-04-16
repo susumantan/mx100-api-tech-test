@@ -16,4 +16,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::middleware('role:'.User::ROLE_FREELANCER)->group(function () {
         Route::get('/works', [WorkController::class, 'listPublished']);
     });
+
+    // Employer routes
+    Route::middleware('role:'.User::ROLE_EMPLOYER)->group(function () {
+        Route::post('/works', [WorkController::class, 'create']);
+    });
 });
