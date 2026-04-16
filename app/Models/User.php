@@ -18,6 +18,10 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
+    public const ROLE_EMPLOYER = 'EMPLOYER';
+
+    public const ROLE_FREELANCER = 'FREELANCER';
+
     /**
      * Get the attributes that should be cast.
      *
@@ -29,5 +33,15 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function postings()
+    {
+        return $this->hasMany(Work::class);
+    }
+
+    public function applications()
+    {
+        return $this->hasMany(Application::class);
     }
 }
