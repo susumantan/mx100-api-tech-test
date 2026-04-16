@@ -1,9 +1,19 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\WorkController;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
 // Public routes
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logout']);
+
+// Protected routes (require authentication)
+Route::middleware('auth:sanctum')->group(function () {
+    // Freelancer routes
+    Route::middleware('role:'.User::ROLE_FREELANCER)->group(function () {
+        Route::get('/works', [WorkController::class, 'listPublished']);
+    });
+});
